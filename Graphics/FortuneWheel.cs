@@ -15,7 +15,7 @@ namespace RandomFoodPicker.Graphics
         private float _spinDuration = 2.5f;  // Total spin duration in seconds
         private float _spinElapsedTime = 0f;
         private float _spinStartRotation = 0f;
-        private readonly float _pointerAngle = 270f; // Top pointer
+        
 
         // Customizable properties
         public Color PointerColor { get; set; } = Colors.Red;
@@ -26,7 +26,7 @@ namespace RandomFoodPicker.Graphics
 
         public string? SelectedSegment { get; private set; }
 
-        public FortuneWheel(List<string> segments, List<Color> colors = null)
+        public FortuneWheel(List<string> segments, List<Color>? colors = null)
         {
             _segments = segments ?? new List<string>();
 
@@ -67,7 +67,7 @@ namespace RandomFoodPicker.Graphics
             return colors;
         }
 
-        public void Spin(string targetSegment = null)
+        public void Spin(string? targetSegment = null)
         {
             if (_isSpinning) return;
 
@@ -75,25 +75,30 @@ namespace RandomFoodPicker.Graphics
             _spinElapsedTime = 0f;
             _spinStartRotation = _currentRotation;
 
-            // Calculate target rotation
+            // Pick target segment and set it immediately
             int targetIndex = string.IsNullOrEmpty(targetSegment) 
                 ? new Random().Next(_segments.Count) 
                 : _segments.IndexOf(targetSegment);
 
             if (targetIndex < 0) targetIndex = 0;
 
-            float segmentAngle = 360f / _segments.Count;
-            float baseTargetAngle = targetIndex * segmentAngle + segmentAngle / 2;
+            SelectedSegment = _segments[targetIndex];
 
-            float normalizedCurrent = ((_currentRotation % 360f) + 360f) % 360f;
-            float distanceToTarget = (baseTargetAngle - normalizedCurrent + 360f) % 360f;
-            
+            // Calculate target rotation to land on the picked segment.
+            // Segment centers are measured from top (0°), clockwise.
+            // The top pointer also indicates 0°, so desired wheel rotation is -segmentMiddleAngle.
+            float segmentAngle = 360f / _segments.Count;
+            float segmentMiddleAngle = targetIndex * segmentAngle + segmentAngle / 2f;
+            float desiredNormalizedRotation = (360f - segmentMiddleAngle) % 360f;
+
+            float normalizedCurrent = ((_spinStartRotation % 360f) + 360f) % 360f;
+            float distanceToTarget = (desiredNormalizedRotation - normalizedCurrent + 360f) % 360f;
+
             if (distanceToTarget < 0.1f)
                 distanceToTarget = 360f;
 
             float randomSpins = new Random().Next(2, 5) * 360f;
             _targetRotation = _spinStartRotation + randomSpins + distanceToTarget;
-            SelectedSegment = _segments[targetIndex];
         }
 
         public void Update()
@@ -115,7 +120,7 @@ namespace RandomFoodPicker.Graphics
                 // Easing function: ease-out cubic for smooth deceleration
                 float progress = _spinElapsedTime / _spinDuration;
                 float easedProgress = 1f - MathF.Pow(1f - progress, 3f);
-                
+
                 _currentRotation = _spinStartRotation + (_targetRotation - _spinStartRotation) * easedProgress;
             }
         }

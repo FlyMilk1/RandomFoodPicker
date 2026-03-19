@@ -47,7 +47,8 @@
                     await Task.Delay(50);
 
                 PickButton.Text = _fortuneWheel.SelectedSegment;
-                SemanticScreenReader.Announce(PickButton.Text);
+                
+                SemanticScreenReader.Announce(PickButton.Text == null ? "No food" : PickButton.Text);
             });
         }
     }
