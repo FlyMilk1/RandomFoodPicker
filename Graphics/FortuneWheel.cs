@@ -134,9 +134,6 @@ namespace RandomFoodPicker.Graphics
             float centerY = dirtyRect.Center.Y;
             float radius = Math.Min(dirtyRect.Width, dirtyRect.Height) / 2 - 20;
 
-            // Draw pointer at top (before rotating)
-            DrawPointer(canvas, centerX, centerY - radius - 10);
-
             canvas.SaveState();
 
             // Draw wheel segments
@@ -158,6 +155,7 @@ namespace RandomFoodPicker.Graphics
             canvas.StrokeColor = BorderColor;
             canvas.StrokeSize = BorderWidth;
             canvas.DrawCircle(centerX, centerY, radius * 0.12f);
+            DrawPointer(canvas, centerX, centerY - radius + 15);
         }
 
         private void DrawSegment(ICanvas canvas, int index, float segmentAngle, float radius)

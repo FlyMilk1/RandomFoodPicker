@@ -1,34 +1,39 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="RandomFoodPicker.MainPage">
+			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 x:Class="RandomFoodPicker.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+	<ScrollView>
+		<VerticalStackLayout
+			Padding="30,0"
+			Spacing="25">
+			<Picker x:Name="CategoryPicker"
+					Title="Select Category"
+					Style="{StaticResource SubHeadline}"
+					SelectedIndexChanged="OnCategoryChanged" />
+
 			<GraphicsView x:Name="WheelView"
 				 HeightRequest="300"
 				 WidthRequest="300" />
 
-            <Label
-                Text="Random Food Picker"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+			<Label
+				Text="Random Food Picker"
+				Style="{StaticResource Headline}"
+				SemanticProperties.HeadingLevel="Level1" />
 
-            <Label
-                Text="Click to get a random dish"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Click to get a random dish" />
+			<Label
+				Text="Click to get a random dish"
+				Style="{StaticResource SubHeadline}"
+				SemanticProperties.HeadingLevel="Level2"
+				SemanticProperties.Description="Click to get a random dish" />
 
-            <Button
-                x:Name="PickButton"
-                Text="Get random dish" 
-                SemanticProperties.Hint="Picks a random dish"
-                Clicked="OnPickBtnClicked"
-                HorizontalOptions="Fill" />
-        </VerticalStackLayout>
-    </ScrollView>
+			<Button
+				x:Name="PickButton"
+				Text="Get random dish" 
+				SemanticProperties.Hint="Picks a random dish"
+				Clicked="OnPickBtnClicked"
+				HorizontalOptions="Fill" />
+		</VerticalStackLayout>
+	</ScrollView>
 
 </ContentPage>
