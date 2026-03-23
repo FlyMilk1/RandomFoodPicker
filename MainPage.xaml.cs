@@ -55,6 +55,11 @@
             }
         }
 
+        private void OnRefreshBtnClicked(object? sender, EventArgs e)
+        {
+            RefreshWheel(_selectedCategory);
+        }
+
         private void OnPickBtnClicked(object? sender, EventArgs e)
         {
             if (_fortuneWheel.IsSpinning)
