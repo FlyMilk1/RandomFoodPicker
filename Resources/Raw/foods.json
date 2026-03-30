@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "name": "Италиянско",
+      "foods": ["Спагети", "Пица", "Паста", "risotto", "paella"]
+    },
+    {
+      "name": "Азиатско",
+      "foods": ["Суши", "Рамен", "Тайландско", "Тика масала", "Китайско"]
+    },
+    {
+      "name": "Месо",
+      "foods": ["Пържоли", "Пържени кюф.", "Кюф. със сос", "enchiladas", "ceviche", "empanada"]
+    },
+    {
+      "name": "American",
+      "foods": ["burger", "hot dog", "sandwich", "fish and chips", "steak", "chicken parmesan"]
+    },
+    {
+      "name": "Mediterranean",
+      "foods": ["falafel", "gyro", "shawarma", "schnitzel", "moussaka"]
+    },
+    {
+      "name": "Indian",
+      "foods": ["curry"]
+    },
+    {
+      "name": "French",
+      "foods": ["crepes"]
+    },
+    {
+      "name": "Eastern European",
+      "foods": ["goulash"]
+    }
+  ]
+}

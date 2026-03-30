@@ -2,48 +2,63 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 
 namespace RandomFoodPicker.PickerLogic
 {
     public class FoodPicker
     {
-        private readonly Dictionary<string, List<string>> _foodByCategory = new()
-        {
-            {
-                "Italian",
-                ["spaghetti", "pizza", "pasta", "risotto", "paella"]
-            },
-            {
-                "Asian",
-                ["sushi", "ramen", "pad thai", "pho", "dim sum", "bibimbap", "bánh mì"]
-            },
-            {
-                "Mexican",
-                ["tacos", "burrito", "quesadilla", "enchiladas", "ceviche", "empanada"]
-            },
-            {
-                "American",
-                ["burger", "hot dog", "sandwich", "fish and chips", "steak", "chicken parmesan"]
-            },
-            {
-                "Mediterranean",
-                ["falafel", "gyro", "shawarma", "schnitzel", "moussaka"]
-            },
-            {
-                "Indian",
-                ["curry"]
-            },
-            {
-                "French",
-                ["crepes"]
-            },
-            {
-                "Eastern European",
-                ["goulash"]
-            }
-        };
-
+        private Dictionary<string, List<string>> _foodByCategory = new();
         private readonly Random _random = new Random();
+
+        public FoodPicker()
+        {
+            LoadFoodsFromJson();
+        }
+
+        private void LoadFoodsFromJson()
+        {
+            try
+            {
+                var jsonPath = Path.Combine(FileSystem.AppDataDirectory, "..", "Resources", "Raw", "foods.json");
+
+                // For Android/iOS, use the bundled resource
+                using var stream = FileSystem.OpenAppPackageFileAsync("foods.json").Result;
+                using var reader = new StreamReader(stream);
+                var json = reader.ReadToEnd();
+
+                var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                var document = JsonSerializer.Deserialize<JsonDocument>(json, options);
+
+                if (document?.RootElement.TryGetProperty("categories", out var categoriesElement) == true)
+                {
+                    foreach (var category in categoriesElement.EnumerateArray())
+                    {
+                        if (category.TryGetProperty("name", out var nameElement) &&
+                            category.TryGetProperty("foods", out var foodsElement))
+                        {
+                            var categoryName = nameElement.GetString();
+                            var foods = foodsElement
+                                .EnumerateArray()
+                                .Select(f => f.GetString())
+                                .Where(f => f != null)
+                                .ToList();
+
+                            if (categoryName != null)
+                            {
+                                _foodByCategory[categoryName] = foods;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading foods.json: {ex.Message}");
+                // Fallback to empty dictionary if JSON fails
+                _foodByCategory = new();
+            }
+        }
 
         public List<string> GetCategories()
         {

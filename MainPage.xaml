@@ -3,37 +3,58 @@
 			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 			 x:Class="RandomFoodPicker.MainPage">
 
-	<ScrollView>
-		<VerticalStackLayout
-			Padding="30,0"
-			Spacing="25">
-			<Picker x:Name="CategoryPicker"
-					Title="Select Category"
+	<AbsoluteLayout>
+		<!-- Main content - takes full page -->
+		<ScrollView AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+			<VerticalStackLayout
+				Padding="30,0"
+				Spacing="25">
+				<Picker x:Name="CategoryPicker"
+						Title="Select Category"
+						Style="{StaticResource SubHeadline}"
+						SelectedIndexChanged="OnCategoryChanged" />
+
+				<GraphicsView x:Name="WheelView"
+					 HeightRequest="300"
+					 WidthRequest="300" />
+
+				<Label
+					Text="Random Food Picker"
+					Style="{StaticResource Headline}"
+					SemanticProperties.HeadingLevel="Level1" />
+
+				<Label
+					Text="Click to get a random dish"
 					Style="{StaticResource SubHeadline}"
-					SelectedIndexChanged="OnCategoryChanged" />
+					SemanticProperties.HeadingLevel="Level2"
+					SemanticProperties.Description="Click to get a random dish" />
 
-			<GraphicsView x:Name="WheelView"
-				 HeightRequest="300"
-				 WidthRequest="300" />
+				<Button
+					x:Name="PickButton"
+					Text="Get random dish" 
+					SemanticProperties.Hint="Picks a random dish"
+					Clicked="OnPickBtnClicked"
+					HorizontalOptions="Fill" />
+			</VerticalStackLayout>
+		</ScrollView>
 
-			<Label
-				Text="Random Food Picker"
-				Style="{StaticResource Headline}"
-				SemanticProperties.HeadingLevel="Level1" />
-
-			<Label
-				Text="Click to get a random dish"
-				Style="{StaticResource SubHeadline}"
-				SemanticProperties.HeadingLevel="Level2"
-				SemanticProperties.Description="Click to get a random dish" />
-
-			<Button
-				x:Name="PickButton"
-				Text="Get random dish" 
-				SemanticProperties.Hint="Picks a random dish"
-				Clicked="OnPickBtnClicked"
-				HorizontalOptions="Fill" />
-		</VerticalStackLayout>
-	</ScrollView>
+		<!-- Refresh button overlaid in top left corner -->
+		<Button
+			x:Name="RefreshButton"
+			Padding="0"
+			CornerRadius="12"
+			HeightRequest="50"
+			WidthRequest="50"
+			Margin="10"
+			Clicked="OnRefreshBtnClicked"
+			SemanticProperties.Hint="Refresh food options"
+			AbsoluteLayout.LayoutBounds="10,10,50,50"
+			AbsoluteLayout.LayoutFlags="None"
+			ZIndex="1">
+			<Button.ImageSource>
+				<FileImageSource File="Resources/Images/refresh_icon.svg" />
+			</Button.ImageSource>
+		</Button>
+	</AbsoluteLayout>
 
 </ContentPage>
