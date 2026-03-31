@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="RandomFoodPicker.csproj" />
+  <Project Path="RandomFoodPicker.csproj">
+    <BuildType Project="Release" />
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
